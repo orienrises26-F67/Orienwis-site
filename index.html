@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orien W.I.S &amp; Fomalhaut 6.7 — A.R.C.</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --text: #f3f6fb;
+      --muted: #9aa6bd;
+      --accent: #4ea8de;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 18px 48px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(78, 168, 222, 0.12);
+      border: 1px solid rgba(78, 168, 222, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">Private Systems · A.R.C.</span>
+    <h1>Orien W.I.S &amp; Fomalhaut 6.7 — A.R.C.</h1>
+    <p class="subtitle">
+      Powered by Aurelia Alliance · Boulder, CO &amp; Johannesburg, SA
+    </p>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Architecture</h2>
+        <p>Structured multi-layer system design built for resilience, clarity, and long-horizon stability.</p>
+      </div>
+      <div class="card">
+        <h2>Core</h2>
+        <p>Foundational operational and stabilization frameworks governing reliability and integrity.</p>
+      </div>
+      <div class="card">
+        <h2>Research</h2>
+        <p>Ongoing applied research across systems engineering, security posture, and future infrastructure.</p>
+      </div>
+    </section>
+
+    <footer>
+      Orien W.I.S &amp; Fomalhaut 6.7 — A.R.C. · Aurelia Alliance
+    </footer>
+  </main>
+</body>
+</html>
