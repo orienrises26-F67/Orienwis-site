@@ -1,7 +1,7 @@
 :root {
   --bg: #0b0f17;
   --bg-deep: #060910;
-  --surface: rgba(16, 23, 36, 0.86);
+  --surface: rgba(16, 23, 36, 0.88);
   --surface-strong: #121a29;
   --text: #eef3fa;
   --muted: #a6b7ce;
@@ -29,7 +29,7 @@ body {
 }
 
 .wrap {
-  max-width: 980px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3.5rem;
 }
@@ -42,7 +42,7 @@ body {
   gap: 1rem;
   padding: 1rem 0 1.35rem;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .wordmark {
@@ -86,9 +86,9 @@ body {
 }
 
 .manifesto-hero {
-  padding: 1.5rem 0 2.5rem;
+  padding: 1.25rem 0 2.25rem;
   border-bottom: 1px solid var(--gold-line);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .eyebrow {
@@ -97,27 +97,27 @@ body {
   letter-spacing: 0.14em;
   font-size: 0.78rem;
   font-weight: 700;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.8rem;
 }
 
 h1 {
-  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  font-size: clamp(2rem, 5vw, 3.25rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 
 .people-declaration {
-  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .lead {
   color: var(--muted);
   font-size: 1.05rem;
-  max-width: 64ch;
+  max-width: 66ch;
 }
 
 .quote-band {
@@ -128,7 +128,7 @@ h1 {
   border-bottom: 1px solid var(--line);
   border-radius: 0 14px 14px 0;
   padding: 1.5rem 1.75rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .quote-band blockquote {
@@ -142,21 +142,27 @@ h1 {
   color: var(--gold);
   font-style: normal;
   font-size: 0.9rem;
-  letter-spacing: 0.03em;
 }
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.35rem;
+  margin-bottom: 2.25rem;
 }
 
-.pillar {
+.pillar,
+.editorial-block,
+.media-frame {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pillar {
+  margin-bottom: 0;
 }
 
 .pillar .tag {
@@ -169,17 +175,19 @@ h1 {
 }
 
 .pillar h2,
-.editorial-block h2 {
-  font-size: 1.2rem;
+.editorial-block h2,
+.media-frame h2 {
+  font-size: 1.18rem;
   color: var(--text);
   margin-bottom: 0.55rem;
 }
 
 .pillar p,
 .editorial-block p,
-.editorial-block li {
+.editorial-block li,
+.media-caption {
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .pillar a {
@@ -195,14 +203,6 @@ h1 {
   text-decoration: underline;
 }
 
-.editorial-block {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 1.75rem;
-  margin-bottom: 1.5rem;
-}
-
 .editorial-block ul {
   padding-left: 1.25rem;
   margin-top: 0.65rem;
@@ -212,8 +212,18 @@ h1 {
   margin-bottom: 0.45rem;
 }
 
+.visual-asset {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--gold-line);
+  margin-bottom: 0.85rem;
+  background: var(--bg-deep);
+}
+
 .footer {
-  margin-top: 3rem;
+  margin-top: 2.75rem;
   padding-top: 1.4rem;
   border-top: 1px solid var(--line);
   display: flex;
