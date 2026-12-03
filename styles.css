@@ -1,0 +1,225 @@
+:root {
+  --bg: #0b0f17;
+  --bg-deep: #060910;
+  --surface: rgba(16, 23, 36, 0.86);
+  --surface-strong: #121a29;
+  --text: #eef3fa;
+  --muted: #a6b7ce;
+  --accent: #4ea8de;
+  --gold: #d8a948;
+  --line: rgba(78, 168, 222, 0.24);
+  --gold-line: rgba(216, 169, 72, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(78, 168, 222, 0.14), transparent 52%),
+    radial-gradient(circle at 80% 18%, rgba(216, 169, 72, 0.08), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 1.35rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+
+.wordmark {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 1rem;
+}
+
+.wordmark span {
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.nav a.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.manifesto-hero {
+  padding: 1.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--gold-line);
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.15rem;
+}
+
+.people-declaration {
+  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 64ch;
+}
+
+.quote-band {
+  background: linear-gradient(135deg, rgba(18, 26, 41, 0.95), rgba(11, 15, 23, 0.95));
+  border-left: 3px solid var(--gold);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 14px 14px 0;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.quote-band blockquote {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.quote-band cite {
+  color: var(--gold);
+  font-style: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.pillar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.pillar .tag {
+  color: var(--gold);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.pillar h2,
+.editorial-block h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 0.55rem;
+}
+
+.pillar p,
+.editorial-block p,
+.editorial-block li {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.pillar a {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.pillar a:hover {
+  text-decoration: underline;
+}
+
+.editorial-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-block ul {
+  padding-left: 1.25rem;
+  margin-top: 0.65rem;
+}
+
+.editorial-block li {
+  margin-bottom: 0.45rem;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}

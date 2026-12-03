@@ -3,110 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orien W.I.S &amp; Fomalhaut 6.7</title>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #121926;
-      --text: #e6edf7;
-      --muted: #9fb0c7;
-      --accent: #4ea8de;
-      --border: rgba(78, 168, 222, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      padding: 2.5rem 1.25rem;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-    }
-
-    .card h2 {
-      color: var(--accent);
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      color: var(--muted);
-      font-size: 0.875rem;
-      text-align: center;
-      padding-top: 0.5rem;
-    }
-  </style>
+  <title>Orien W.I.S &amp; Fomalhaut 6.7 — For the People</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="container">
-    <section class="hero">
-      <h1>Orien W.I.S &amp; Fomalhaut 6.7</h1>
-      <p class="subtitle">Powered by Aurelia Alliance &middot; Boulder, CO &amp; Johannesburg, SA</p>
-    </section>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="wordmark" href="index.html">Orien W.I.S &amp; <span>Fomalhaut 6.7</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="index.html">Home</a>
+        <a href="ethos.html">For the People</a>
+        <a href="architecture.html">A.R.C. Systems</a>
+        <a href="operations.html">Operations</a>
+      </nav>
+    </header>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Systems Architecture</h2>
-        <p>Private and government systems engineering built for long-horizon reliability and operational clarity.</p>
-      </div>
-      <div class="card">
-        <h2>Fomalhaut 6.7</h2>
-        <p>Multi-year foundational systems development and core infrastructure research.</p>
-      </div>
-    </section>
+    <main>
+      <section class="manifesto-hero">
+        <p class="eyebrow">A.R.C. &middot; Architecture &middot; Core &middot; Research</p>
+        <h1>Orien W.I.S &amp; Fomalhaut 6.7</h1>
+        <p class="people-declaration">It is for the people&hellip; belongs to the people.</p>
+        <p class="lead">Foundational systems, enduring infrastructure, and long-horizon research powered by Aurelia Alliance&mdash;built with purpose beyond short-term templates.</p>
+      </section>
 
-    <footer>
-      Orien W.I.S &amp; Fomalhaut 6.7 &middot; Private Systems
+      <section class="quote-band">
+        <blockquote>&ldquo;My company isn&rsquo;t about what it makes now&mdash;it&rsquo;s about what it&rsquo;s built to become.&rdquo;</blockquote>
+        <cite>Orien W.I.S &amp; Fomalhaut 6.7 &middot; Powered by Aurelia Alliance</cite>
+      </section>
+
+      <section class="pillars">
+        <article class="pillar">
+          <span class="tag">Purpose</span>
+          <h2>For the People</h2>
+          <p>Rooted in human dignity, environmental and resource stewardship, and collective progress across generations.</p>
+          <a href="ethos.html">Read the Ethos &rarr;</a>
+        </article>
+
+        <article class="pillar">
+          <span class="tag">Foundation</span>
+          <h2>A.R.C. &amp; Fomalhaut 6.7</h2>
+          <p>Architecture, Core, and Research driving long-horizon systems toward the 2032 horizon.</p>
+          <a href="architecture.html">Explore A.R.C. &rarr;</a>
+        </article>
+
+        <article class="pillar">
+          <span class="tag">Presence</span>
+          <h2>Boulder &amp; Johannesburg</h2>
+          <p>Cross-continental coordination and disciplined execution grounded in real-world accountability.</p>
+          <a href="operations.html">View Operations &rarr;</a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>It is for the people&hellip; belongs to the people.</span>
+      <span>Orien W.I.S &amp; Fomalhaut 6.7 &middot; Aurelia Alliance</span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
