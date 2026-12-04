@@ -506,36 +506,68 @@
         });
       });
 
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        statusBanner.className = "status-banner";
-        statusBanner.textContent = "";
+      form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          statusBanner.className = "status-banner";
+          statusBanner.textContent = "";
 
-        const principalName = document.getElementById("principalName").value.trim();
-        const principalTitle = document.getElementById("principalTitle").value.trim();
-        const officialEmail = document.getElementById("officialEmail").value.trim();
-        const entityName = document.getElementById("entityName").value.trim();
-        const mandateBrief = document.getElementById("mandateBrief").value.trim();
-        const attested = document.getElementById("attestation").checked;
-        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(officialEmail);
+          const classInput = document.querySelector('input[name="classification"]:checked');
+          const classification = classInput ? classInput.value : "";
+          const principalName = document.getElementById("principalName").value.trim();
+          const principalTitle = document.getElementById("principalTitle").value.trim();
+          const officialEmail = document.getElementById("officialEmail").value.trim();
+          const entityName = document.getElementById("entityName").value.trim();
+          const jurisdiction = document.getElementById("jurisdiction").value;
+          const programScope = document.getElementById("programScope").value;
+          const mandateBrief = document.getElementById("mandateBrief").value.trim();
+          const attested = document.getElementById("attestation").checked;
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(officialEmail);
 
-        if (!principalName || !principalTitle || !emailValid || !entityName || !mandateBrief || !attested) {
-          statusBanner.textContent = "Verification incomplete: Please populate all institutional fields, provide a valid official email, and confirm the governance attestation.";
-          statusBanner.classList.add("error");
-          return;
-        }
+          if (!principalName || !principalTitle || !emailValid || !entityName || !mandateBrief || !attested) {
+            statusBanner.textContent = "Verification incomplete: Please populate all institutional fields, provide a valid official email, and confirm the governance attestation.";
+            statusBanner.classList.add("error");
+            return;
+          }
 
-        const refCode = "ARC-" + Date.now().toString(36).toUpperCase().slice(-6);
-        const division = document.getElementById("programScope").value;
-        const jurisdiction = document.getElementById("jurisdiction").value;
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+          statusBanner.textContent = "Transmitting encrypted dossier to A.R.C. compliance intake...";
 
-        statusBanner.textContent =
-          "Dossier logged under Reference ID [" + refCode + "] for " + entityName +
-          " (" + jurisdiction + " · " + division + "). Manual compliance review is required prior to credential provisioning.";
-        statusBanner.classList.add("success");
-        bar2.classList.add("active");
-        bar3.classList.add("active");
-      });
+          try {
+            const res = await fetch("/api/onboard", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                classification,
+                principalName,
+                principalTitle,
+                officialEmail,
+                entityName,
+                jurisdiction,
+                programScope,
+                mandateBrief,
+                attested
+              })
+            });
+
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              throw new Error(data.error || "Dossier transmission rejected by gateway.");
+            }
+
+            statusBanner.textContent =
+              "Dossier transmitted under Reference ID [" + data.refCode + "] for " + data.entityName +
+              " (" + data.jurisdiction + " · " + data.division + "). Manual compliance review is required prior to credential provisioning.";
+            statusBanner.classList.add("success");
+            bar2.classList.add("active");
+            bar3.classList.add("active");
+          } catch (err) {
+            statusBanner.textContent = err.message || "Transmission error: Unable to reach onboarding endpoint.";
+            statusBanner.classList.add("error");
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        });
     })();
   </script>
 </body>
