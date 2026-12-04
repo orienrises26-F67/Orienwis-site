@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Alliance — Executive Command Dashboard</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              950: '#06080D',
+              900: '#0B0F17',
+              850: '#101622',
+              800: '#161E2E',
+              700: '#212C42'
+            },
+            aurelia: {
+              gold: '#D4AF37',
+              goldLight: '#F0D77B',
+              goldDim: '#8C7323',
+              teal: '#2DD4BF',
+              slate: '#94A3B8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #06080D;
+      --bg-surface: #0B0F17;
+      --border-subtle: rgba(212, 175, 55, 0.16);
+      --text-muted: #94A3B8;
+    }
+    body {
+      background-color: var(--bg-base);
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(16, 22, 34, 0.92) 0%, rgba(11, 15, 23, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(212, 175, 55, 0.42);
+      transform: translateY(-1px);
+      transition: all 0.2s ease;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5E092 0%, #D4AF37 55%, #A68420 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 1.25rem 1.5rem;
+      margin-top: 2.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-aurelia-gold/30 selection:text-aurelia-goldLight">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-aurelia-gold/20 bg-obsidian-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg border border-aurelia-gold/40 bg-aurelia-gold/10 flex items-center justify-center shrink-0">
+            <i data-lucide="compass" class="w-5 h-5 text-aurelia-gold"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-semibold tracking-[0.18em] uppercase gold-gradient-text">Aurelia Alliance</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium tracking-wider uppercase bg-aurelia-teal/10 text-aurelia-teal border border-aurelia-teal/30">
+                Rev 2.4
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400 tracking-wide">Intelligent Systems for a New World • Orien W.I.S &amp; Fomalhaut 6.7</p>
+          </div>
+        </div>
+        <div class="flex md:hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian-850 border border-slate-800 text-[11px] text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-aurelia-teal animate-pulse"></span>
+          <span>Live</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Dashboard sections" class="nav-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0">
+        <button type="button" data-tab="overview" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 bg-aurelia-gold/15 text-aurelia-goldLight border border-aurelia-gold/40">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-tab="architecture" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-obsidian-800 border border-transparent">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>Architecture</span>
+        </button>
+        <button type="button" data-tab="finance" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-obsidian-800 border border-transparent">
+          <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+          <span>Finance &amp; Talent</span>
+        </button>
+        <button type="button" data-tab="operations" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-obsidian-800 border border-transparent">
+          <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+          <span>Operations</span>
+        </button>
+        <button type="button" data-tab="console" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 text-slate-400 hover:text-slate-200 hover:bg-obsidian-800 border border-transparent">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          <span>Fomalhaut Console</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card glass-card-hover rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span class="uppercase tracking-wider">Total Grant Capital</span>
+            <i data-lucide="landmark" class="w-4 h-4 text-aurelia-gold"></i>
+          </div>
+          <div class="text-2xl font-semibold text-white tracking-tight">$225,000</div>
+          <p class="text-xs text-slate-400 mt-1">Invoice <span class="font-mono text-slate-300">AU-2026-0524</span> • 0% VAT</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span class="uppercase tracking-wider">Fomalhaut 6.7 Reserve</span>
+            <i data-lucide="cpu" class="w-4 h-4 text-aurelia-teal"></i>
+          </div>
+          <div class="text-2xl font-semibold text-white tracking-tight">$180,000</div>
+          <p class="text-xs text-aurelia-teal mt-1">80% retained for system deployments</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span class="uppercase tracking-wider">Event &amp; Workshop Cap</span>
+            <i data-lucide="calendar" class="w-4 h-4 text-aurelia-gold"></i>
+          </div>
+          <div class="text-2xl font-semibold text-white tracking-tight">$45,000</div>
+          <p class="text-xs text-slate-400 mt-1">65% Aug Conference / 35% Workshops</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-xl p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span class="uppercase tracking-wider">Hardware Portfolio</span>
+            <i data-lucide="monitor" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <div class="text-2xl font-semibold text-white tracking-tight">$75,500</div>
+          <p class="text-xs text-slate-400 mt-1">10-Employee FY2026 Deployment Plan</p>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-sm font-semibold text-white tracking-wide">Grant &amp; Event Capital Allocation</h2>
+              <p class="text-xs text-slate-400">Earmarked from $225,000.00 Grant Fund</p>
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-obsidian-800 text-aurelia-goldLight border border-aurelia-gold/25">USD</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="grantChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-sm font-semibold text-white tracking-wide">Enterprise Hardware Allocation</h2>
+              <p class="text-xs text-slate-400">Apple &amp; Dell Ecosystems ($75,500 Est. Total)</p>
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-obsidian-800 text-sky-300 border border-sky-500/25">10 Seats</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="hardwareChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leadership & Ecosystem Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-xl p-5 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm font-semibold text-white tracking-wide">Executive Leadership &amp; Governance</h2>
+            <span class="text-[11px] text-slate-400">Rosebank, Johannesburg</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-lg bg-obsidian-950/70 border border-aurelia-gold/30">
+              <div class="text-xs font-semibold text-aurelia-goldLight">Leon Gooden</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">CEO &amp; President • Orien W.I.S &amp; Fomalhaut 6.7</div>
+              <div class="text-[11px] text-aurelia-teal mt-1">Powered by Aurelia Alliance</div>
+              <div class="text-[11px] font-mono text-slate-500 mt-1.5 truncate">orienrises26@orienwis.com</div>
+            </div>
+            <div class="p-3.5 rounded-lg bg-obsidian-950/70 border border-slate-800/80">
+              <div class="text-xs font-semibold text-aurelia-goldLight">Refilwe M. Maimane</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Chief Operating Officer (COO)</div>
+              <div class="text-[11px] text-slate-500 mt-2">SA Operations &amp; Strategic Growth</div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span><strong class="text-slate-300">HQ:</strong> 169 Oxford Road, Rosebank, Craddock Square, Johannesburg, 2196</span>
+            <span class="font-mono text-slate-500">+27 10 140 8040</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm font-semibold text-white tracking-wide mb-3">Quick Actions</h2>
+            <p class="text-xs text-slate-400 mb-4">Jump directly to interactive modules in the Alliance command suite.</p>
+          </div>
+          <div class="space-y-2.5">
+            <button type="button" data-jump="architecture" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-aurelia-gold/25 text-left text-xs font-medium text-slate-200 flex items-center justify-between transition-colors">
+              <span>Inspect 6-Layer Architecture Stack</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-aurelia-gold"></i>
+            </button>
+            <button type="button" data-jump="finance" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-left text-xs font-medium text-slate-200 flex items-center justify-between transition-colors">
+              <span>Run ZAR Compensation &amp; Buffer Model</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-aurelia-teal"></i>
+            </button>
+            <button type="button" data-jump="console" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-left text-xs font-medium text-slate-200 flex items-center justify-between transition-colors">
+              <span>Test Fomalhaut 6.7 Rule Engine</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-sky-400"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARCHITECTURE STACK -->
+    <section id="tab-architecture" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold text-white">Unified Systems Architecture Stack (Rev. 2.4)</h2>
+          <p class="text-xs text-slate-400">Select any layer to inspect protocols, dependencies, and governance controls.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-aurelia-gold/10 border border-aurelia-gold/30 text-[11px] font-mono text-aurelia-goldLight w-fit">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          6-Layer Sovereign Ecosystem
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div id="layerList" class="lg:col-span-5 space-y-2.5"></div>
+        <div id="layerDetail" class="lg:col-span-7 glass-card rounded-xl p-6"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FINANCE & TALENT -->
+    <section id="tab-finance" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Contingency Simulator -->
+        <div class="glass-card rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold text-white">August Conference Contingency Simulator</h2>
+              <p class="text-xs text-slate-400">Based on 65/35 Budget Blueprint ($29,250 Conference Cap)</p>
+            </div>
+            <span id="bufferPctBadge" class="px-2.5 py-1 rounded-md bg-aurelia-gold/15 text-aurelia-goldLight font-mono text-xs border border-aurelia-gold/30">7.5%</span>
+          </div>
+
+          <div>
+            <label for="bufferSlider" class="block text-xs text-slate-300 mb-2">Mandatory Mitigation Reserve (5% – 10%)</label>
+            <input id="bufferSlider" type="range" min="5" max="10" step="0.5" value="7.5" class="w-full accent-amber-400 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-mono">
+              <span>5.0% Min</span>
+              <span>7.5% Target</span>
+              <span>10.0% Max</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Held in Reserve</div>
+              <div id="bufferReserveVal" class="text-lg font-semibold text-aurelia-goldLight font-mono mt-0.5">$2,193.75</div>
+            </div>
+            <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Deployable Conference Opex</div>
+              <div id="bufferDeployableVal" class="text-lg font-semibold text-aurelia-teal font-mono mt-0.5">$27,056.25</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400">Workshops allocation remains locked at <strong class="text-slate-200">$15,750.00 (35%)</strong> across educational modules &amp; facilitation.</p>
+        </div>
+
+        <!-- ZAR Compensation & Kontak Fee Estimator -->
+        <div class="glass-card rounded-xl p-5 space-y-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Orien W.I.S Engineering Compensation Estimator (ZAR)</h2>
+            <p class="text-xs text-slate-400">2026 South African benchmarks + Kontak Recruitment fee model</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tierSelect" class="block text-xs text-slate-300 mb-1.5">Candidate Tier</label>
+              <select id="tierSelect" class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold">
+                <option value="architect">Architect Level (12+ yrs)</option>
+                <option value="senior">Senior Engineer (8–12 yrs)</option>
+                <option value="mid">High-Mid Level (5–8 yrs)</option>
+                <option value="pa">PA to COO (3-mo contract)</option>
+              </select>
+            </div>
+            <div>
+              <label for="monthlyZarInput" class="block text-xs text-slate-300 mb-1.5">Monthly Gross (ZAR)</label>
+              <input id="monthlyZarInput" type="number" min="15000" max="250000" step="2500" value="130000" class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs font-mono text-slate-100 focus:outline-none focus:border-aurelia-gold" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input id="bonusToggle" type="checkbox" checked class="rounded border-slate-600 bg-obsidian-950 accent-amber-400" />
+              <span>Include 12.5% milestone bonus</span>
+            </label>
+            <span id="kontakRateLabel" class="text-[11px] font-mono text-slate-400">Kontak Fee: 15% (Perm)</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Annual Package (ZAR)</div>
+              <div id="annualZarVal" class="text-lg font-semibold text-white font-mono mt-0.5">R1,755,000</div>
+            </div>
+            <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Kontak Placement Fee</div>
+              <div id="kontakFeeVal" class="text-lg font-semibold text-aurelia-goldLight font-mono mt-0.5">R263,250</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardware Deployment Table -->
+      <div class="glass-card rounded-xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Enterprise Hardware Deployment Breakdown ($75,500)</h2>
+            <p class="text-xs text-slate-400">10-Employee FY2026 Portfolio across Apple &amp; Dell Ecosystems</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
+                <th class="py-2.5 pr-4">Division / Role</th>
+                <th class="py-2.5 pr-4">Seats</th>
+                <th class="py-2.5 pr-4">Core Specification</th>
+                <th class="py-2.5 text-right">Allocation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-slate-200">
+              <tr>
+                <td class="py-3 pr-4 font-medium text-aurelia-goldLight">Executive &amp; Creative Leadership</td>
+                <td class="py-3 pr-4 font-mono">1</td>
+                <td class="py-3 pr-4 text-slate-300">Mac Pro (M5 Ultra, 512GB), MacBook Pro 16 (M5 Max), 2x Pro Display XDR 2, Vision Pro</td>
+                <td class="py-3 text-right font-mono">$42,200</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium text-aurelia-teal">AI Development (Fomalhaut)</td>
+                <td class="py-3 pr-4 font-mono">2</td>
+                <td class="py-3 pr-4 text-slate-300">2x Dell Precision 7960 Towers (Xeon W7-3465X, Dual RTX 6000 Ada 48GB)</td>
+                <td class="py-3 text-right font-mono">$18,000</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium text-sky-300">Design &amp; Growth Leads</td>
+                <td class="py-3 pr-4 font-mono">3</td>
+                <td class="py-3 pr-4 text-slate-300">3x Dell XPS 16 (Core Ultra 9, 4K OLED) + 3x Dell UltraSharp 32 4K</td>
+                <td class="py-3 text-right font-mono">$10,500</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium text-slate-300">Operations &amp; General Staff</td>
+                <td class="py-3 pr-4 font-mono">4</td>
+                <td class="py-3 pr-4 text-slate-300">4x Dell Latitude 7450 Ultralight (Core Ultra 7, 32GB, 5G)</td>
+                <td class="py-3 text-right font-mono">$4,800</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OPERATIONS & INITIATIVES -->
+    <section id="tab-operations" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-white">Strategic Initiatives &amp; Operational Tracker</h2>
+          <p class="text-xs text-slate-400">Click any item's status badge to cycle progress, or add a new directive.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg bg-obsidian-900 p-1 border border-slate-800">
+            <button type="button" data-filter="all" class="op-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-aurelia-gold/20 text-aurelia-goldLight">All</button>
+            <button type="button" data-filter="active" class="op-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200">Active</button>
+            <button type="button" data-filter="planned" class="op-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200">Planned</button>
+            <button type="button" data-filter="completed" class="op-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-slate-200">Completed</button>
+          </div>
+          <button type="button" id="openDirectiveModalBtn" class="px-3 py-1.5 rounded-lg bg-aurelia-gold text-obsidian-950 font-semibold text-xs hover:bg-aurelia-goldLight transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add Directive</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="operationsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Community Realms -->
+      <div class="glass-card rounded-xl p-5">
+        <h3 class="text-sm font-semibold text-white mb-3">Aurelia Alliance Community Realms</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+            <div class="font-medium text-aurelia-goldLight">The Aurelia Alliance Group</div>
+            <div class="text-slate-400 mt-1">Core ecosystem hub</div>
+          </div>
+          <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+            <div class="font-medium text-aurelia-teal">Aurelia Tech &amp; Logistics</div>
+            <div class="text-slate-400 mt-1">Engineering &amp; infrastructure</div>
+          </div>
+          <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+            <div class="font-medium text-sky-300">Colony Creators Forum</div>
+            <div class="text-slate-400 mt-1">Visionaries &amp; builders</div>
+          </div>
+          <div class="p-3 rounded-lg bg-obsidian-950/70 border border-slate-800">
+            <div class="font-medium text-slate-200">Symmetry Crew Connect</div>
+            <div class="text-slate-400 mt-1">Operational alignment</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FOMALHAUT CONSOLE -->
+    <section id="tab-console" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-white">Fomalhaut 6.7 Rule-Based Agent Console</h2>
+              <p class="text-xs text-slate-400">Interactive preview of <span class="font-mono text-slate-300">runRuleBasedAgent()</span> starter logic</p>
+            </div>
+            <button type="button" id="clearConsoleBtn" class="text-xs text-slate-400 hover:text-slate-200 px-2 py-1 rounded border border-slate-800">Clear</button>
+          </div>
+
+          <div id="consoleOutput" class="flex-1 min-h-[240px] max-h-[340px] overflow-y-auto rounded-lg bg-obsidian-950 border border-slate-800 p-4 space-y-3 font-mono text-xs">
+            <div class="text-aurelia-teal">[SYSTEM] Fomalhaut 6.7 operational channel initialized.</div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 my-3">
+            <button type="button" class="quick-cmd px-2.5 py-1 rounded-md bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-[11px] font-mono text-slate-300" data-cmd="hi there">hi there</button>
+            <button type="button" class="quick-cmd px-2.5 py-1 rounded-md bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-[11px] font-mono text-slate-300" data-cmd="what is fomalhaut 6.7">what is fomalhaut 6.7</button>
+            <button type="button" class="quick-cmd px-2.5 py-1 rounded-md bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-[11px] font-mono text-slate-300" data-cmd="who leads the team">who leads the team</button>
+          </div>
+
+          <form id="consoleForm" class="flex gap-2">
+            <input id="consoleInput" type="text" placeholder="Enter directive or keyword..." class="flex-1 rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs font-mono text-slate-100 focus:outline-none focus:border-aurelia-gold" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-aurelia-gold text-obsidian-950 font-semibold text-xs hover:bg-aurelia-goldLight transition-colors">Send</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Active Keyword Rules</h3>
+            <p class="text-xs text-slate-400">Add new in-memory rules to test routing before deploying to your backend.</p>
+          </div>
+
+          <div id="rulesList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+
+          <form id="addRuleForm" class="space-y-2.5 pt-2 border-t border-slate-800">
+            <input id="ruleMatchInput" type="text" placeholder="Match phrase (e.g. status report)" class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold" required />
+            <input id="ruleReplyInput" type="text" placeholder="Agent reply..." class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold" required />
+            <button type="submit" class="w-full py-2 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-aurelia-gold/30 text-xs font-medium text-aurelia-goldLight transition-colors">Add Keyword Rule</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add Directive Modal -->
+  <div id="directiveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">New Operational Directive</h3>
+        <button type="button" id="closeDirectiveModalBtn" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="directiveForm" class="space-y-3">
+        <div>
+          <label for="dirTitle" class="block text-xs text-slate-300 mb-1">Title</label>
+          <input id="dirTitle" type="text" required placeholder="e.g. Finalize Rosebank AV Vendor" class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="dirOwner" class="block text-xs text-slate-300 mb-1">Owner</label>
+            <input id="dirOwner" type="text" required placeholder="e.g. Refilwe M." class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold" />
+          </div>
+          <div>
+            <label for="dirStatus" class="block text-xs text-slate-300 mb-1">Status</label>
+            <select id="dirStatus" class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold">
+              <option value="active">Active</option>
+              <option value="planned">Planned</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="dirNotes" class="block text-xs text-slate-300 mb-1">Details</label>
+          <textarea id="dirNotes" rows="2" placeholder="Operational scope or target date..." class="w-full rounded-lg bg-obsidian-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-aurelia-gold"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelDirectiveBtn" class="px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300 hover:bg-obsidian-800">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-aurelia-gold text-obsidian-950 font-semibold text-xs hover:bg-aurelia-goldLight">Save Directive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer matching Termux session -->
+  <footer class="site-footer">CEO &amp; President Leon Gooden • Orien W.I.S &amp; Fomalhaut 6.7 • Powered by Aurelia Alliance • All copyrights reserved by Aurelia Alliance 2026</footer>
+
+  <script>
+    // --- Grounded Data Models ---
+    const architectureLayers = [
+      {
+        id: 'layer-01',
+        num: '01',
+        name: 'Cloud9OS',
+        subtitle: 'The World-Facing Sovereign Layer',
+        clearance: 'Public / Zero-Trust',
+        summary: 'Primary global interface for diplomacy, public interaction, and civilian service access.',
+        capabilities: [
+          'Manages external cryptographic handshakes and zero-trust public applications.',
+          'Orchestrates macro-level societal communications across public touchpoints.',
+          'Ensures sovereign boundary protection against external digital incursions.'
+        ]
+      },
+      {
+        id: 'layer-02',
+        num: '02',
+        name: 'AliothXgen7.0',
+        subtitle: 'The Cognitive Engine',
+        clearance: 'Internal Core',
+        summary: 'Central artificial intelligence and predictive modeling core of the Aurelia Alliance.',
+        capabilities: [
+          'Processes complex multi-stream data to generate strategic insights.',
+          'Manages automated problem-solving protocols across operations.',
+          'Drives continuous machine learning adaptations across all subordinate layers.'
+        ]
+      },
+      {
+        id: 'layer-03',
+        num: '03',
+        name: 'Orien W.I.S',
+        subtitle: 'The Intelligence System',
+        clearance: 'Executive Intelligence',
+        summary: 'Primary data synthesis, security, and threat-detection hub.',
+        capabilities: [
+          'Aggregates global multi-source information and performs deep-data analytics.',
+          'Executes preemptive security countermeasures.',
+          'Feeds real-time situational awareness and risk assessments into AliothXgen7.0.'
+        ]
+      },
+      {
+        id: 'layer-04',
+        num: '04',
+        name: 'Fomalhaut 6.7',
+        subtitle: 'The Operational Infrastructure',
+        clearance: 'Operational Backbone',
+        summary: 'Digital and structural backbone managing automated logistics and base-level execution.',
+        capabilities: [
+          'Handles secure data traffic orchestration and physical resource routing.',
+          'Governs energy allocation protocols and operational technology stability.',
+          'Directly interfaces with physical robotics and automated facilities.'
+        ]
+      },
+      {
+        id: 'layer-05',
+        num: '05',
+        name: 'OLI OS',
+        subtitle: 'The Governance and Oversight Layer',
+        clearance: 'Level 6 Override',
+        summary: 'Ultimate regulatory failsafe, audit mechanism, and master control environment.',
+        capabilities: [
+          'Enforces foundational ethical and operational directives via hardcoded parameters.',
+          'Holds executive override authority to prevent rogue AI actions or unauthorized escalations.',
+          'Maintains immutable audit trails to stop systemic cascades.'
+        ]
+      },
+      {
+        id: 'layer-06',
+        num: '06',
+        name: 'Hardware / Network / Environment',
+        subtitle: 'The Physical Foundation',
+        clearance: 'Containment Grid',
+        summary: 'Physical and environmental foundation grounding the entire digital stack.',
+        capabilities: [
+          'Global server hubs and quantum communication arrays.',
+          'Subterranean cooling systems and dedicated local power grids.',
+          'Climate-controlled containment facilities ensuring hardware integrity.'
+        ]
+      }
+    ];
+
+    let directives = [
+      {
+        id: 'dir-1',
+        title: 'Johannesburg Executive Workshop',
+        owner: 'Refilwe M. Maimane',
+        status: 'completed',
+        meta: 'July 25, 2026 • Rosebank • 15–20 VIPs',
+        notes: 'Introduction to Orien W.I.S & Fomalhaut 6.7 ($15,750 workshop budget tier).'
+      },
+      {
+        id: 'dir-2',
+        title: 'Flagship Corporate Conference',
+        owner: 'Refilwe M. Maimane',
+        status: 'active',
+        meta: 'August 2026 • $29,250.00 (65% Allocation)',
+        notes: 'Venue hire, keynote honorariums, AV production, and 5–10% contingency reserve.'
+      },
+      {
+        id: 'dir-3',
+        title: 'Platform Developer Recruitment (Orien W.I.S)',
+        owner: 'Leanne Van Buuren (Kontak)',
+        status: 'active',
+        meta: 'R110k–R145k/mo Target • NDA Required',
+        notes: 'Product Engineer fluent in Aurelia/TypeScript and luxury New World UI.'
+      },
+      {
+        id: 'dir-4',
+        title: 'Personal Assistant to COO Placement',
+        owner: 'Kontak Recruitment SA',
+        status: 'active',
+        meta: '3-Month Contract • R18k–R30k/mo',
+        notes: 'Executive calendar, travel, and confidential comms support in Johannesburg.'
+      },
+      {
+        id: 'dir-5',
+        title: 'Fomalhaut 6.7 Agent & Gateway Rollout',
+        owner: 'Leon Gooden',
+        status: 'planned',
+        meta: '$180,000 Grant Reserve • Rev 2.4',
+        notes: 'Deploy public-facing portal and rule/LLM backend with OpenClaw validation.'
+      }
+    ];
+
+    let keywordRules = [
+      {
+        match: 'hi there',
+        reply: 'Fomalhaut 6.7 operational channel active. State your directive.'
+      },
+      {
+        match: 'what is fomalhaut 6.7',
+        reply: 'Fomalhaut 6.7 is the operational infrastructure layer within Orien W.I.S & Fomalhaut 6.7, powered by Aurelia Alliance.'
+      },
+      {
+        match: 'who leads the team',
+        reply: 'Leadership includes Leon Gooden (CEO & President, Orien W.I.S & Fomalhaut 6.7 — Powered by Aurelia Alliance) and Refilwe M. Maimane (COO).'
+      }
+    ];
+
+    let selectedLayerId = 'layer-01';
+    let currentOpFilter = 'all';
+
+    // --- Tab Switching ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-aurelia-gold/15', isActive);
+        btn.classList.toggle('text-aurelia-goldLight', isActive);
+        btn.classList.toggle('border-aurelia-gold/40', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+    });
+
+    // --- Charts ---
+    function initCharts() {
+      const grantCtx = document.getElementById('grantChart');
+      if (grantCtx && typeof Chart !== 'undefined') {
+        new Chart(grantCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Fomalhaut 6.7 Reserve ($180k)', 'Aug Conference ($29.25k)', 'Workshops ($15.75k)'],
+            datasets: [{
+              data: [180000, 29250, 15750],
+              backgroundColor: ['#2DD4BF', '#D4AF37', '#60A5FA'],
+              borderColor: '#0B0F17',
+              borderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: '#CBD5E1', boxWidth: 12, padding: 14, font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      const hwCtx = document.getElementById('hardwareChart');
+      if (hwCtx && typeof Chart !== 'undefined') {
+        new Chart(hwCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Leadership (Apple)', 'AI & Dev (Dell)', 'Design (XPS)', 'Ops (Latitude)'],
+            datasets: [{
+              label: 'Allocation (USD)',
+              data: [42200, 18000, 10500, 4800],
+              backgroundColor: ['#D4AF37', '#2DD4BF', '#38BDF8', '#94A3B8'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              x: { ticks: { color: '#94A3B8', font: { size: 11 } }, grid: { display: false } },
+              y: {
+                ticks: {
+                  color: '#94A3B8',
+                  font: { size: 11 },
+                  callback: v => '$' + (v / 1000) + 'k'
+                },
+                grid: { color: 'rgba(148,163,184,0.1)' }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // --- Architecture Stack ---
+    function renderArchitecture() {
+      const listEl = document.getElementById('layerList');
+      const detailEl = document.getElementById('layerDetail');
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = architectureLayers.map(layer => {
+        const active = layer.id === selectedLayerId;
+        return `
+          <button type="button" data-layer-id="${layer.id}" class="layer-select-btn w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${
+            active
+              ? 'bg-aurelia-gold/10 border-aurelia-gold/50 shadow-lg'
+              : 'bg-obsidian-900/70 border-slate-800 hover:border-slate-700'
+          }">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="font-mono text-xs px-2 py-1 rounded ${
+                active ? 'bg-aurelia-gold text-obsidian-950 font-semibold' : 'bg-obsidian-800 text-slate-400'
+              }">L${layer.num}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white truncate">${layer.name}</div>
+                <div class="text-[11px] text-slate-400 truncate">${layer.subtitle}</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 ${active ? 'text-aurelia-gold' : 'text-slate-600'}"></i>
+          </button>
+        `;
+      }).join('');
+
+      const selected = architectureLayers.find(l => l.id === selectedLayerId) || architectureLayers[0];
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+          <div>
+            <div class="text-xs font-mono text-aurelia-gold uppercase tracking-widest">Layer ${selected.num}</div>
+            <h3 class="text-xl font-semibold text-white mt-0.5">${selected.name}</h3>
+            <p class="text-xs text-slate-400">${selected.subtitle}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-aurelia-teal/10 text-aurelia-teal border border-aurelia-teal/30">
+            ${selected.clearance}
+          </span>
+        </div>
+        <p class="text-sm text-slate-300 mt-4 leading-relaxed">${selected.summary}</p>
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Core Operational Functions</h4>
+          <ul class="space-y-2.5">
+            ${selected.capabilities.map(cap => `
+              <li class="flex items-start gap-2.5 text-xs text-slate-200 leading-relaxed">
+                <span class="w-1.5 h-1.5 rounded-full bg-aurelia-gold mt-1.5 shrink-0"></span>
+                <span>${cap}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+
+      listEl.querySelectorAll('.layer-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedLayerId = btn.dataset.layerId;
+          renderArchitecture();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    // --- Finance & Compensation Calculators ---
+    const bufferSlider = document.getElementById('bufferSlider');
+    function updateBufferCalc() {
+      const pct = parseFloat(bufferSlider.value) || 7.5;
+      const base = 29250;
+      const reserve = base * (pct / 100);
+      const deployable = base - reserve;
+      document.getElementById('bufferPctBadge').textContent = pct.toFixed(1) + '%';
+      document.getElementById('bufferReserveVal').textContent = '$' + reserve.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('bufferDeployableVal').textContent = '$' + deployable.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    bufferSlider.addEventListener('input', updateBufferCalc);
+
+    const tierDefaults = { architect: 130000, senior: 105000, mid: 80000, pa: 24000 };
+    const tierSelect = document.getElementById('tierSelect');
+    const monthlyZarInput = document.getElementById('monthlyZarInput');
+    const bonusToggle = document.getElementById('bonusToggle');
+
+    function updateCompCalc() {
+      const tier = tierSelect.value;
+      const monthly = Math.max(0, parseFloat(monthlyZarInput.value) || 0);
+      const isContractPA = tier === 'pa';
+      const baseMonths = isContractPA ? 3 : 12;
+      const baseTotal = monthly * baseMonths;
+      const withBonus = (!isContractPA && bonusToggle.checked) ? baseTotal * 1.125 : baseTotal;
+      const feeRate = isContractPA ? 0.18 : 0.15;
+      const kontakFee = withBonus * feeRate;
+
+      document.getElementById('kontakRateLabel').textContent = isContractPA ? 'Kontak Fee: 18% (<12m Contract)' : 'Kontak Fee: 15% (Perm)';
+      document.getElementById('annualZarVal').textContent = 'R' + Math.round(withBonus).toLocaleString('en-ZA') + (isContractPA ? ' (3m)' : '');
+      document.getElementById('kontakFeeVal').textContent = 'R' + Math.round(kontakFee).toLocaleString('en-ZA');
+    }
+
+    tierSelect.addEventListener('change', () => {
+      monthlyZarInput.value = tierDefaults[tierSelect.value] || 100000;
+      updateCompCalc();
+    });
+    monthlyZarInput.addEventListener('input', updateCompCalc);
+    bonusToggle.addEventListener('change', updateCompCalc);
+
+    // --- Operations Tracker ---
+    const statusStyles = {
+      active: 'bg-aurelia-gold/15 text-aurelia-goldLight border-aurelia-gold/40',
+      planned: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
+      completed: 'bg-aurelia-teal/15 text-aurelia-teal border-aurelia-teal/40'
+    };
+    const nextStatus = { active: 'completed', completed: 'planned', planned: 'active' };
+
+    function renderOperations() {
+      const listEl = document.getElementById('operationsList');
+      if (!listEl) return;
+      const filtered = currentOpFilter === 'all'
+        ? directives
+        : directives.filter(d => d.status === currentOpFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full glass-card rounded-xl p-6 text-center text-xs text-slate-400">No directives in this filter.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(d => `
+        <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-semibold text-white">${d.title}</h3>
+              <button type="button" data-toggle-id="${d.id}" title="Click to cycle status" class="op-status-btn shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-medium uppercase tracking-wider border ${statusStyles[d.status]}">
+                ${d.status}
+              </button>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400 mt-1">${d.meta || 'Operational Directive'}</div>
+            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">${d.notes}</p>
+          </div>
+          <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Lead: <strong class="text-slate-200">${d.owner}</strong></span>
+            <span class="text-slate-500">Tap badge to update</span>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('.op-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = directives.find(x => x.id === btn.dataset.toggleId);
+          if (item) {
+            item.status = nextStatus[item.status] || 'active';
+            renderOperations();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('.op-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentOpFilter = btn.dataset.filter;
+        document.querySelectorAll('.op-filter-btn').forEach(b => {
+          const active = b.dataset.filter === currentOpFilter;
+          b.classList.toggle('bg-aurelia-gold/20', active);
+          b.classList.toggle('text-aurelia-goldLight', active);
+          b.classList.toggle('text-slate-400', !active);
+        });
+        renderOperations();
+      });
+    });
+
+    // Directive Modal
+    const modal = document.getElementById('directiveModal');
+    function openModal() { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+    function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    document.getElementById('openDirectiveModalBtn').addEventListener('click', openModal);
+    document.getElementById('closeDirectiveModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelDirectiveBtn').addEventListener('click', closeModal);
+    document.getElementById('directiveForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('dirTitle').value.trim();
+      const owner = document.getElementById('dirOwner').value.trim();
+      const status = document.getElementById('dirStatus').value;
+      const notes = document.getElementById('dirNotes').value.trim() || 'Added via Aurelia Command Dashboard.';
+      if (!title || !owner) return;
+      directives.unshift({
+        id: 'dir-' + Date.now(),
+        title,
+        owner,
+        status,
+        meta: 'Added Dec 2026',
+        notes
+      });
+      e.target.reset();
+      closeModal();
+      renderOperations();
+    });
+
+    // --- Fomalhaut 6.7 Rule-Based Console ---
+    function runRuleBasedAgent(inputText, fallbackReply = 'No matching rule. Route to approved operator or LLM mode.') {
+      const normalized = String(inputText || '').trim().toLowerCase();
+      const hit = keywordRules.find(rule => normalized.includes(rule.match.toLowerCase()));
+      return hit ? hit.reply : fallbackReply;
+    }
+
+    function renderRules() {
+      const el = document.getElementById('rulesList');
+      if (!el) return;
+      el.innerHTML = keywordRules.map((r, idx) => `
+        <div class="p-2.5 rounded-lg bg-obsidian-950/70 border border-slate-800 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-aurelia-goldLight">"${r.match}"</span>
+            <span class="text-[10px] text-slate-500">#${idx + 1}</span>
+          </div>
+          <div class="text-slate-300 mt-1">${r.reply}</div>
+        </div>
+      `).join('');
+    }
+
+    function appendConsoleLine(label, text, colorClass) {
+      const out = document.getElementById('consoleOutput');
+      const div = document.createElement('div');
+      div.className = colorClass;
+      div.textContent = `${label} ${text}`;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function handleConsoleQuery(text) {
+      if (!text.trim()) return;
+      appendConsoleLine('[USER]', text, 'text-slate-200');
+      const reply = runRuleBasedAgent(text);
+      appendConsoleLine('[FOMALHAUT 6.7]', reply, 'text-aurelia-goldLight');
+    }
+
+    document.getElementById('consoleForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('consoleInput');
+      handleConsoleQuery(input.value);
+      input.value = '';
+    });
+
+    document.querySelectorAll('.quick-cmd').forEach(btn => {
+      btn.addEventListener('click', () => handleConsoleQuery(btn.dataset.cmd));
+    });
+
+    document.getElementById('clearConsoleBtn').addEventListener('click', () => {
+      document.getElementById('consoleOutput').innerHTML = '<div class="text-aurelia-teal">[SYSTEM] Console cleared. Ready for directive.</div>';
+    });
+
+    document.getElementById('addRuleForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const matchVal = document.getElementById('ruleMatchInput').value.trim().toLowerCase();
+      const replyVal = document.getElementById('ruleReplyInput').value.trim();
+      if (!matchVal || !replyVal) return;
+      keywordRules.push({ match: matchVal, reply: replyVal });
+      e.target.reset();
+      renderRules();
+      appendConsoleLine('[RULE ADDED]', `"${matchVal}" -> "${replyVal}"`, 'text-aurelia-teal');
+    });
+
+    // --- Init ---
+    window.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      renderArchitecture();
+      updateBufferCalc();
+      updateCompCalc();
+      renderOperations();
+      renderRules();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
