@@ -1,4 +1,4 @@
-import { onRequestPost } from "../functions/api/onboard.js";
+import { onRequestPost } from "./functions/api/onboard.js";
 
 export default {
   async fetch(request, env, ctx) {
