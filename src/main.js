@@ -182,6 +182,7 @@ function renderApp() {
           </button>
         `
         ).join("")}
+          <a href="onboarding.html">Onboarding</a>
       </nav>
     </header>
     <main class="container">

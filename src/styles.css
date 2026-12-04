@@ -43,7 +43,10 @@ body {
   flex-wrap: wrap;
 }
 
-.nav-links button {
+.nav-links button,
+.nav-links a {
+  text-decoration: none;
+  display: inline-block;
   background: transparent;
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
