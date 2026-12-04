@@ -4,3 +4,4 @@
 *.enc
 *.log
 .wrangler/
+fomalhaut_agent.js
