@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 695" width="1200" height="695">
+<rect width="1200" height="695" fill="#0b0f17"/>
+<rect x="20" y="20" width="1160" height="655" rx="12" fill="none" stroke="#c9a84c" stroke-width="2"/>
+<text x="55" y="64" fill="#4ea8de" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="2">ORIEN W.I.S &amp; FOMALHAUT 6.7 — A.R.C.</text>
+<text x="55" y="102" fill="#f3f6fb" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700">UNIFIED SYSTEMS ARCHITECTURE — FIVE-LAYER BLUEPRINT</text>
+<text x="55" y="134" fill="#a6b2c6" font-family="system-ui, -apple-system, sans-serif" font-size="16">Boulder, CO (US) &lt;-&gt; Johannesburg, SA | AES-256-GCM | RBAC | Immutable Audit Logging</text>
+<rect x="55" y="165" width="1090" height="82" rx="8" fill="#121826" stroke="#2d3b55" stroke-width="1.5"/>
+<text x="80" y="197" fill="#c9a84c" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">01  |  LAYER 1: SOVEREIGN EDGE &amp; DNSSEC</text>
+<text x="80" y="225" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Cloudflare edge enforcement, strict CSP/HSTS headers, and isolated API routing.</text>
+<rect x="55" y="263" width="1090" height="82" rx="8" fill="#121826" stroke="#2d3b55" stroke-width="1.5"/>
+<text x="80" y="295" fill="#c9a84c" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">02  |  LAYER 2: CORE COMPUTE &amp; ISOLATION</text>
+<text x="80" y="323" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Dedicated workspace boundaries separating private and government execution nodes.</text>
+<rect x="55" y="361" width="1090" height="82" rx="8" fill="#121826" stroke="#2d3b55" stroke-width="1.5"/>
+<text x="80" y="393" fill="#c9a84c" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">03  |  LAYER 3: OBJECTIVE THRESHOLD VALIDATION</text>
+<text x="80" y="421" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Deterministic rule-based matching and system-generated milestone verification.</text>
+<rect x="55" y="459" width="1090" height="82" rx="8" fill="#121826" stroke="#2d3b55" stroke-width="1.5"/>
+<text x="80" y="491" fill="#c9a84c" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">04  |  LAYER 4: POPIA-COMPLIANT CROSS-BORDER BRIDGE</text>
+<text x="80" y="519" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Encrypted dual-jurisdiction transport between US and South African operational hubs.</text>
+<rect x="55" y="557" width="1090" height="82" rx="8" fill="#121826" stroke="#2d3b55" stroke-width="1.5"/>
+<text x="80" y="589" fill="#c9a84c" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">05  |  LAYER 5: IMMUTABLE GOVERNANCE &amp; AUDIT</text>
+<text x="80" y="617" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="15">Zero-trust RBAC access controls with tamper-evident telemetry and compliance logs.</text>
+</svg>
