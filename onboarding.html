@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institutional Onboarding | Orien W.I.S &amp; Fomalhaut 6.7 — A.R.C.</title>
+  <style>
+    :root {
+      --bg-primary: #060913;
+      --bg-card: #0c1222;
+      --bg-input: #11192e;
+      --border-subtle: #1e293b;
+      --border-accent: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.18);
+      --gold-badge: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(6, 9, 19, 0.92);
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand-title span {
+      color: var(--border-accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 1.25rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .portal-shell {
+      max-width: 1040px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .info-panel {
+      background: linear-gradient(160deg, #0b162c 0%, #070b16 100%);
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .arc-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--border-accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-panel h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .info-panel p.lead {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .pillars {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .pillars li {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .pillars li::before {
+      content: "▪";
+      color: var(--border-accent);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .pillars strong {
+      color: var(--text-main);
+    }
+
+    .governance-note {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .form-panel {
+      padding: 2.5rem 2.25rem;
+    }
+
+    .form-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .form-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .step-indicator {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .step-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--border-subtle);
+      border-radius: 2px;
+      transition: background 0.3s ease;
+    }
+
+    .step-bar.active {
+      background: var(--border-accent);
+    }
+
+    .field-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .classification-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .classification-option {
+      cursor: pointer;
+    }
+
+    .classification-option input {
+      display: none;
+    }
+
+    .classification-box {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      border-radius: 8px;
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .classification-option input:checked + .classification-box {
+      border-color: var(--border-accent);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text-main);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 1.25rem 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input {
+      margin-top: 0.25rem;
+      accent-color: var(--border-accent);
+    }
+
+    .status-banner {
+      display: none;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button.submit-btn:hover {
+      background: #0369a1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 820px) {
+      .portal-shell {
+        grid-template-columns: 1fr;
+      }
+      .info-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .field-row,
+      .classification-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand-title">Orien W.I.S &amp; <span>Fomalhaut 6.7</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="fomalhaut.html">Fomalhaut 6.7</a>
+      <a href="operations.html">Operations</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="portal-shell">
+      <!-- Left Column: A.R.C. & Aurelia Alliance Framework -->
+      <section class="info-panel">
+        <div>
+          <span class="arc-pill">A.R.C. · Architecture · Core · Research</span>
+          <h1>Private Systems &amp; Institutional Onboarding</h1>
+          <p class="lead">
+            Powered by <strong>Aurelia Alliance</strong>. Orien W.I.S &amp; Fomalhaut 6.7 operates strictly as a private, non-public-facing systems architecture and governance entity.
+          </p>
+
+          <ul class="pillars">
+            <li><strong>Architecture:</strong> Sovereign cross-border infrastructure engineered for resilience and deterministic control.</li>
+            <li><strong>Core (Fomalhaut 6.7):</strong> Restricted private and government stabilization protocols—not deployed for public retail consumption.</li>
+            <li><strong>Research &amp; Compliance:</strong> Multi-jurisdictional alignment across U.S. operations and South African (POPIA / CIPC) governance.</li>
+          </ul>
+        </div>
+
+        <div class="governance-note">
+          Registered Entity: Orien W.I.S &amp; Fomalhaut 6.7 &middot; Colorado &amp; South Africa.<br />
+          All onboarding requests undergo manual verification prior to credential issuance.
+        </div>
+      </section>
+
+      <!-- Right Column: Structured Onboarding Dossier -->
+      <section class="form-panel">
+        <div class="form-header">
+          <h2>Submit Institutional Onboarding Dossier</h2>
+          <p>Complete all verification fields below to initiate vetting for private channel access.</p>
+        </div>
+
+        <div class="step-indicator" aria-hidden="true">
+          <div class="step-bar active" id="bar1"></div>
+          <div class="step-bar" id="bar2"></div>
+          <div class="step-bar" id="bar3"></div>
+        </div>
+
+        <form id="onboardingForm" novalidate>
+          <!-- Entity Classification -->
+          <div class="field-group">
+            <label class="field-label">Entity Classification</label>
+            <div class="classification-grid">
+              <label class="classification-option">
+                <input type="radio" name="classification" value="Private Enterprise" checked />
+                <div class="classification-box">Private Enterprise</div>
+              </label>
+              <label class="classification-option">
+                <input type="radio" name="classification" value="Government / Public Sector" />
+                <div class="classification-box">Government / Agency</div>
+              </label>
+              <label class="classification-option">
+                <input type="radio" name="classification" value="Strategic Alliance" />
+                <div class="classification-box">Strategic Partner</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Principal Contact & Role -->
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="principalName">Principal Full Name</label>
+              <input type="text" id="principalName" name="principalName" required placeholder="Full legal name" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="principalTitle">Executive Title / Role</label>
+              <input type="text" id="principalTitle" name="principalTitle" required placeholder="e.g., Director of Infrastructure" />
+            </div>
+          </div>
+
+          <!-- Official Email & Organization -->
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="officialEmail">Official Institutional Email</label>
+              <input type="email" id="officialEmail" name="officialEmail" required placeholder="name@organization.domain" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="entityName">Registered Organization</label>
+              <input type="text" id="entityName" name="entityName" required placeholder="Legal entity name" />
+            </div>
+          </div>
+
+          <!-- Jurisdiction & Scope -->
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="jurisdiction">Primary Jurisdiction</label>
+              <select id="jurisdiction" name="jurisdiction">
+                <option value="United States">United States</option>
+                <option value="South Africa">South Africa (POPIA Regulated)</option>
+                <option value="Cross-Border (US / ZA)">Cross-Border (U.S. &amp; South Africa)</option>
+                <option value="International">Other Sovereign Jurisdiction</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="programScope">A.R.C. Division Scope</label>
+              <select id="programScope" name="programScope">
+                <option value="Architecture">Architecture — Systems &amp; Infrastructure</option>
+                <option value="Core (Fomalhaut 6.7)">Core — Fomalhaut 6.7 Stabilization</option>
+                <option value="Research">Research — Governance &amp; Compliance</option>
+                <option value="Aurelia Alliance">Aurelia Alliance — Institutional Briefing</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Objective Brief -->
+          <div class="field-group">
+            <label class="field-label" for="mandateBrief">Operational Mandate &amp; Purpose</label>
+            <textarea id="mandateBrief" name="mandateBrief" rows="3" required placeholder="State your institutional objective, regulatory context, or architecture inquiry..."></textarea>
+          </div>
+
+          <!-- Governance & Privacy Attestation -->
+          <label class="checkbox-row" for="attestation">
+            <input type="checkbox" id="attestation" required />
+            <span>
+              I attest that this submission represents an authorized private or institutional inquiry and acknowledge Orien W.I.S &amp; Fomalhaut 6.7 non-public governance and data protection standards.
+            </span>
+          </label>
+
+          <div id="statusBanner" class="status-banner" role="alert"></div>
+
+          <button type="submit" class="submit-btn">Generate Onboarding Reference &amp; Submit</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Orien W.I.S &amp; Fomalhaut 6.7 — A.R.C. &middot; Powered by Aurelia Alliance. All Rights Reserved.
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("onboardingForm");
+      const statusBanner = document.getElementById("statusBanner");
+      const bar2 = document.getElementById("bar2");
+      const bar3 = document.getElementById("bar3");
+
+      const trackedFields = ["principalName", "officialEmail", "entityName", "mandateBrief"];
+      trackedFields.forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () {
+          const filledCount = trackedFields.filter(function (fid) {
+            return document.getElementById(fid).value.trim().length > 0;
+          }).length;
+          bar2.classList.toggle("active", filledCount >= 2);
+          bar3.classList.toggle("active", filledCount === 4);
+        });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        statusBanner.className = "status-banner";
+        statusBanner.textContent = "";
+
+        const principalName = document.getElementById("principalName").value.trim();
+        const principalTitle = document.getElementById("principalTitle").value.trim();
+        const officialEmail = document.getElementById("officialEmail").value.trim();
+        const entityName = document.getElementById("entityName").value.trim();
+        const mandateBrief = document.getElementById("mandateBrief").value.trim();
+        const attested = document.getElementById("attestation").checked;
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(officialEmail);
+
+        if (!principalName || !principalTitle || !emailValid || !entityName || !mandateBrief || !attested) {
+          statusBanner.textContent = "Verification incomplete: Please populate all institutional fields, provide a valid official email, and confirm the governance attestation.";
+          statusBanner.classList.add("error");
+          return;
+        }
+
+        const refCode = "ARC-" + Date.now().toString(36).toUpperCase().slice(-6);
+        const division = document.getElementById("programScope").value;
+        const jurisdiction = document.getElementById("jurisdiction").value;
+
+        statusBanner.textContent =
+          "Dossier logged under Reference ID [" + refCode + "] for " + entityName +
+          " (" + jurisdiction + " · " + division + "). Manual compliance review is required prior to credential provisioning.";
+        statusBanner.classList.add("success");
+        bar2.classList.add("active");
+        bar3.classList.add("active");
+      });
+    })();
+  </script>
+</body>
+</html>
