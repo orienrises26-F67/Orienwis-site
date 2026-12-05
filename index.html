@@ -78,12 +78,71 @@
           <li><strong>Jurisdictional Hubs:</strong> Boulder, Colorado (US) &middot; Johannesburg, Gauteng (SA)</li>
         </ul>
       </section>
-    </main>
+      <section class="media-frame" aria-label="Unified Systems Architecture Overview">
+      <h2>Unified Systems Architecture Overview</h2>
+      <img class="visual-asset" src="assets/unified-architecture.svg" alt="Orien W.I.S and Fomalhaut 6.7 Unified Systems Architecture diagram linking Boulder and Johannesburg nodes" />
+      <p class="media-caption">Five-layer private architecture connecting Boulder (US) and Johannesburg (SA) operational nodes under Aurelia Alliance governance.</p>
+    </section>
+
+    <section class="editorial-block" id="notifications" aria-label="Institutional Notification Dispatch">
+      <h2>Institutional Updates &amp; Release Notifications</h2>
+      <p>Register an official email address to receive milestone advisories, architectural briefings, and operational releases from Orien W.I.S &amp; Fomalhaut 6.7.</p>
+      <form id="notifyForm" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;">
+        <input id="notifyEmail" type="email" required placeholder="Enter official email address" aria-label="Official email address" style="flex:1 1 240px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:#0b0f17;color:#f8fafc;font-size:15px;" />
+        <button type="submit" style="padding:12px 20px;border-radius:8px;border:1px solid #d4af37;background:#d4af37;color:#0b0f17;font-weight:700;font-size:15px;cursor:pointer;">Subscribe to Advisories</button>
+      </form>
+      <p id="notifyStatus" role="status" style="margin-top:10px;font-size:14px;color:#93c5fd;"></p>
+    </section>
+  </main>
 
     <footer class="footer">
       <span>It is for the people&hellip; belongs to the people.</span>
       <span>Orien W.I.S &amp; Fomalhaut 6.7 &middot; Aurelia Alliance</span>
     </footer>
   </div>
+  <script>
+    (function () {
+      const form = document.getElementById("notifyForm");
+      if (!form) return;
+      const emailInput = document.getElementById("notifyEmail");
+      const statusEl = document.getElementById("notifyStatus");
+      const btn = form.querySelector('button[type="submit"]');
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = (emailInput.value || "").trim();
+        if (!email) return;
+        btn.disabled = true;
+        statusEl.textContent = "Registering notification dispatch...";
+        try {
+          const res = await fetch("/api/onboard", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              classification: "Private Enterprise",
+              principalName: "Portal Subscriber",
+              principalTitle: "Advisory Notification Recipient",
+              officialEmail: email,
+              entityName: "Orien W.I.S Advisory List",
+              jurisdiction: "Global",
+              programScope: "Release & Architecture Notifications",
+              mandateBrief: "Visitor subscribed to Orien W.I.S & Fomalhaut 6.7 email notifications via orienwis.com.",
+              attested: true
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            statusEl.textContent = "Confirmed. Advisory registration logged (Ref: " + data.refCode + ").";
+            emailInput.value = "";
+          } else {
+            statusEl.textContent = data.error || "Unable to register notification at this time.";
+          }
+        } catch (err) {
+          statusEl.textContent = "Network error while contacting notification gateway.";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
