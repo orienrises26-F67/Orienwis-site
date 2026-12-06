@@ -361,7 +361,87 @@
     <button class="dock-btn" onclick="location.href='fomalhaut.html'">NODE 6.7</button>
   </nav>
 
-  <script>
+    <script>
+    const consoleEl = document.getElementById("console-log");
+
+    function logEvent(msg) {
+      const now = new Date().toTimeString().split(" ")[0];
+      consoleEl.innerHTML += `<br/>[${now}] ${msg}`;
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function toggleLayer(card) {
+      card.classList.toggle("open");
+      const label = card.querySelector(".stack-label")?.innerText || "LAYER";
+      logEvent(`Inspected ${label}`);
+    }
+
+    function expandAll() {
+      const cards = document.querySelectorAll(".stack-card");
+      const anyClosed = Array.from(cards).some(c => !c.classList.contains("open"));
+      cards.forEach(c => anyClosed ? c.classList.add("open") : c.classList.remove("open"));
+      logEvent(anyClosed ? "Expanded all stack layers." : "Collapsed all stack layers.");
+    }
+
+    async function callArcApi(payload) {
+      const res = await fetch("/api/arc", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function triggerSync() {
+      const status = document.getElementById("sys-status");
+      status.innerText = "SYNCING...";
+      status.style.color = "#f59e0b";
+      logEvent("Initiating fomalhaut67 <-> orienwis state sync...");
+      try {
+        const data = await callArcApi({ action: "sync" });
+        status.innerText = data.status || "ONLINE";
+        status.style.color = "#34d399";
+        logEvent(data.message || "Sync complete.");
+      } catch (err) {
+        status.innerText = "DEGRADED";
+        status.style.color = "#ef4444";
+        logEvent("Edge sync error: " + err.message);
+      }
+    }
+
+    async function runAudit() {
+      logEvent("Querying Cloudflare edge audit telemetry...");
+      try {
+        const data = await callArcApi({ action: "logs" });
+        logEvent(data.message || "Audit complete.");
+      } catch (err) {
+        logEvent("Audit error: " + err.message);
+      }
+    }
+
+    async function sendDirective() {
+      const input = document.getElementById("directive-input");
+      const cmd = input.value.trim();
+      if (!cmd) return;
+      logEvent("> " + cmd);
+      input.value = "";
+      try {
+        const data = await callArcApi({ action: "exec", command: cmd });
+        logEvent(data.message || data.reply || "Directive executed.");
+      } catch (err) {
+        logEvent("Exec error: " + err.message);
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js");
+    }
+  </script>
+
     const consoleEl = document.getElementById('console-log');
 
     function logEvent(msg) {
