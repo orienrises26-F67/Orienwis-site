@@ -270,6 +270,8 @@
       color: var(--arc-blue);
     }
   </style>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/aurelia-icon.jpg" />
 </head>
 <body>
 
@@ -353,7 +355,7 @@
   <nav class="cmd-dock">
     <button class="dock-btn" onclick="expandAll()">EXPAND</button>
     <button class="dock-btn" onclick="triggerSync()">SYNC</button>
-    <button class="dock-btn" onclick="logEvent('Audit check: All 3 A.R.C. layers nominal.')">LOGS</button>
+    <button class="dock-btn" onclick="runAudit()">LOGS</button>
     <button class="dock-btn" onclick="location.href='fomalhaut.html'">NODE 6.7</button>
   </nav>
 
@@ -379,17 +381,46 @@
       logEvent(anyClosed ? 'Expanded all stack modules.' : 'Collapsed stack modules.');
     }
 
-    function triggerSync() {
-      const status = document.getElementById('sys-status');
-      status.innerText = 'SYNCING...';
-      status.style.color = '#f59e0b';
-      logEvent('Initiating fomalhaut67 <-> orienwis handshake...');
-      setTimeout(() => {
-        status.innerText = 'ONLINE';
-        status.style.color = '#34d399';
-        logEvent('Sync complete. Zero drift detected.');
-      }, 900);
+    async function triggerSync() {
+    const status = document.getElementById('sys-status');
+    status.innerText = 'SYNCING...';
+    status.style.color = '#f59e0b';
+    logEvent('Initiating fomalhaut67 <-> orienwis edge handshake...');
+    try {
+      const res = await fetch('/api/arc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'sync' })
+      });
+      const data = await res.json();
+      status.innerText = data.status || 'ONLINE';
+      status.style.color = '#34d399';
+      logEvent(data.message || 'Sync complete.');
+    } catch (err) {
+      status.innerText = 'DEGRADED';
+      status.style.color = '#ef4444';
+      logEvent('Edge sync error: ' + err.message);
     }
-  </script>
+  }
+
+  async function runAudit() {
+    logEvent('Querying Cloudflare edge audit telemetry...');
+    try {
+      const res = await fetch('/api/arc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logs' })
+      });
+      const data = await res.json();
+      logEvent(data.message);
+    } catch (err) {
+      logEvent('Audit error: ' + err.message);
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+</script>
 </body>
 </html>

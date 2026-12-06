@@ -1,0 +1,19 @@
+{
+  "name": "A.R.C. // Fomalhaut 6.7",
+  "short_name": "A.R.C. 6.7",
+  "description": "Orien W.I.S & Fomalhaut 6.7 — Architecture · Core · Research Command Stack",
+  "start_url": "/arc.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a0f",
+  "theme_color": "#070a0f",
+  "icons": [
+    {
+      "src": "/assets/aurelia-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
