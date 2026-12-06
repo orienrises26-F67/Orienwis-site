@@ -1,4 +1,5 @@
 import { onRequestPost } from "../functions/api/onboard.js";
+import { onRequest as handleArc } from "../functions/api/arc.js";
 
 const keywordRules = [
   { match: "hi there", reply: "Fomalhaut 6.7 operational channel active. State your directive." },
@@ -15,6 +16,9 @@ function runRuleBasedAgent(inputText) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+if (url.pathname === "/api/arc") {
+  return handleArc({ request, env, ctx });
+}
 
     if (url.pathname === "/api/onboard") {
       if (request.method === "POST") {
