@@ -383,45 +383,45 @@
       logEvent(anyClosed ? 'Expanded all stack modules.' : 'Collapsed stack modules.');
     }
 
-    async async function triggerSync() {
-    const status = document.getElementById('sys-status');
-    status.innerText = 'SYNCING...';
-    status.style.color = '#f59e0b';
-    logEvent('Initiating fomalhaut67 <-> orienwis edge handshake...');
+    async async async function triggerSync() {
+    const status = document.getElementById("sys-status");
+    status.innerText = "SYNCING...";
+    status.style.color = "#f59e0b";
+    logEvent("Initiating fomalhaut67 <-> orienwis edge handshake...");
     try {
-      const res = await fetch('/api/arc', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'sync' })
+      const res = await fetch("/api/arc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sync" })
       });
       const data = await res.json();
-      status.innerText = data.status || 'ONLINE';
-      status.style.color = '#34d399';
-      logEvent(data.message || 'Sync complete.');
+      status.innerText = data.status || "ONLINE";
+      status.style.color = "#34d399";
+      logEvent(data.message || "Sync complete.");
     } catch (err) {
-      status.innerText = 'DEGRADED';
-      status.style.color = '#ef4444';
-      logEvent('Edge sync error: ' + err.message);
+      status.innerText = "DEGRADED";
+      status.style.color = "#ef4444";
+      logEvent("Edge sync error: " + err.message);
     }
   }
 
   async function runAudit() {
-    logEvent('Querying Cloudflare edge audit telemetry...');
+    logEvent("Querying Cloudflare edge audit telemetry...");
     try {
-      const res = await fetch('/api/arc', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'logs' })
+      const res = await fetch("/api/arc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "logs" })
       });
       const data = await res.json();
       logEvent(data.message);
     } catch (err) {
-      logEvent('Audit error: ' + err.message);
+      logEvent("Audit error: " + err.message);
     }
   }
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
   }
 </script>
 </body>
