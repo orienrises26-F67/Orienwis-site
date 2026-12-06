@@ -272,6 +272,8 @@
   </style>
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/assets/aurelia-icon.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/aurelia-icon.jpg" />
 </head>
 <body>
 
@@ -381,7 +383,7 @@
       logEvent(anyClosed ? 'Expanded all stack modules.' : 'Collapsed stack modules.');
     }
 
-    async function triggerSync() {
+    async async function triggerSync() {
     const status = document.getElementById('sys-status');
     status.innerText = 'SYNCING...';
     status.style.color = '#f59e0b';
