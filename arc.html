@@ -415,7 +415,7 @@
       logEvent("Querying Cloudflare edge audit telemetry...");
       try {
         const data = await callArcApi({ action: "logs" });
-        logEvent(data.message || JSON.stringify(data));
+        logEvent(data.output || data.message || JSON.stringify(data));
       } catch (err) {
         logEvent("Audit error: " + err.message);
       }
