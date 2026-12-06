@@ -349,6 +349,8 @@
   <button type="button" onclick="runChip('STATUS')" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(30,41,59,0.85);color:#e2e8f0;font-family:monospace;font-size:11px;cursor:pointer;">STATUS</button>
   <button type="button" onclick="runChip('PING')" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(30,41,59,0.85);color:#e2e8f0;font-family:monospace;font-size:11px;cursor:pointer;">PING</button>
   <button type="button" onclick="runChip('AUDIT')" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(30,41,59,0.85);color:#e2e8f0;font-family:monospace;font-size:11px;cursor:pointer;">AUDIT</button>
+  <button type="button" onclick="lockExec()" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.85);color:#f87171;font-family:monospace;font-size:11px;cursor:pointer;">LOCK</button>
+  <button type="button" onclick="unlockExec()" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.85);color:#34d399;font-family:monospace;font-size:11px;cursor:pointer;">UNLOCK</button>
   <button type="button" onclick="clearConsole()" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.85);color:#94a3b8;font-family:monospace;font-size:11px;cursor:pointer;">CLEAR</button>
 </div>
 <div class="exec-bar" style="display:flex;gap:8px;margin:10px 0;">
@@ -367,6 +369,37 @@
 
     
 
+
+let execUnlocked = true;
+const EXEC_OWNER = "orienrises26@gmail.com";
+
+function lockExec() {
+  execUnlocked = false;
+  if (typeof consoleEl !== "undefined" && consoleEl) {
+    consoleEl.innerHTML = "";
+  }
+  logEvent("[SYS] Executive session locked. Tap UNLOCK to re-authenticate.");
+}
+
+function unlockExec() {
+  const email = prompt("Confirm executive operator email:");
+  if (!email) return;
+  if (email.trim().toLowerCase() === EXEC_OWNER) {
+    execUnlocked = true;
+    logEvent("[SYS] Executive session verified for " + EXEC_OWNER + ".");
+  } else {
+    logEvent("[SYS] Access denied: executive review restricted to owner.");
+  }
+}
+
+function requireExecAuth() {
+  if (!execUnlocked) {
+    logEvent("[SYS] Blocked: executive session is locked.");
+    return false;
+  }
+  return true;
+}
+
 function runChip(cmd) {
   const input = document.getElementById("directive-input");
   if (input) input.value = cmd;
@@ -381,6 +414,7 @@ function clearConsole() {
 }
 
 async function sendDirective() {
+  if (!requireExecAuth()) return;
   const input = document.getElementById("directive-input");
   const directive = (input && input.value || "").trim();
   if (!directive) {
