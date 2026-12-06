@@ -345,7 +345,11 @@
   <!-- Live Telemetry & Console -->
   <div id="console-log" class="console-box">[SYS] A.R.C. Stack initialized. Tap module to inspect specs.</div>
 
-  <nav class="cmd-dock">
+  <div class="exec-bar" style="display:flex;gap:8px;margin:10px 0;">
+  <input id="directive-input" type="text" placeholder="Enter directive (e.g. STATUS, PING)..." autocomplete="off" autocapitalize="characters" style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.85);color:#fff;font-family:monospace;font-size:13px;" onkeydown="if(event.key==='Enter'){event.preventDefault();sendDirective();}" />
+  <button type="button" class="dock-btn" onclick="sendDirective()">EXEC</button>
+</div>
+<nav class="cmd-dock">
     <button class="dock-btn" onclick="expandAll()">EXPAND</button>
     <button class="dock-btn" onclick="triggerSync()">SYNC</button>
     <button class="dock-btn" onclick="runAudit()">LOGS</button>
@@ -355,7 +359,25 @@
   <script>
     const consoleEl = document.getElementById("console-log");
 
-    function logEvent(msg) {
+    
+async function sendDirective() {
+  const input = document.getElementById("directive-input");
+  const directive = (input && input.value || "").trim();
+  if (!directive) {
+    logEvent("[SYS] Enter a directive before pressing EXEC.");
+    return;
+  }
+  logEvent('Dispatching directive "' + directive + '"...');
+  try {
+    const data = await callArcApi({ action: "exec", directive });
+    logEvent(data.output || data.message || JSON.stringify(data));
+    input.value = "";
+  } catch (err) {
+    logEvent("Directive error: " + err.message);
+  }
+}
+
+function logEvent(msg) {
       const now = new Date().toTimeString().split(" ")[0];
       consoleEl.innerHTML += `<br/>[${now}] ${msg}`;
       consoleEl.scrollTop = consoleEl.scrollHeight;
