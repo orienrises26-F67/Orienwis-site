@@ -452,7 +452,7 @@ function logEvent(msg) {
       logEvent(`> ${text}`);
       try {
         const data = await callArcApi({ action: "exec", directive: text });
-        logEvent(data.message || data.reply || JSON.stringify(data));
+        logEvent(data.output || data.message || data.reply || JSON.stringify(data));
       } catch (err) {
         logEvent("Exec error: " + err.message);
       }
