@@ -345,7 +345,13 @@
   <!-- Live Telemetry & Console -->
   <div id="console-log" class="console-box">[SYS] A.R.C. Stack initialized. Tap module to inspect specs.</div>
 
-  <div class="exec-bar" style="display:flex;gap:8px;margin:10px 0;">
+  <div class="chip-row" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;">
+  <button type="button" onclick="runChip('STATUS')" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(30,41,59,0.85);color:#e2e8f0;font-family:monospace;font-size:11px;cursor:pointer;">STATUS</button>
+  <button type="button" onclick="runChip('PING')" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(30,41,59,0.85);color:#e2e8f0;font-family:monospace;font-size:11px;cursor:pointer;">PING</button>
+  <button type="button" onclick="runChip('AUDIT')" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(30,41,59,0.85);color:#e2e8f0;font-family:monospace;font-size:11px;cursor:pointer;">AUDIT</button>
+  <button type="button" onclick="clearConsole()" style="padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.85);color:#94a3b8;font-family:monospace;font-size:11px;cursor:pointer;">CLEAR</button>
+</div>
+<div class="exec-bar" style="display:flex;gap:8px;margin:10px 0;">
   <input id="directive-input" type="text" placeholder="Enter directive (e.g. STATUS, PING)..." autocomplete="off" autocapitalize="characters" style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(15,23,42,0.85);color:#fff;font-family:monospace;font-size:13px;" onkeydown="if(event.key==='Enter'){event.preventDefault();sendDirective();}" />
   <button type="button" class="dock-btn" onclick="sendDirective()">EXEC</button>
 </div>
@@ -360,6 +366,20 @@
     const consoleEl = document.getElementById("console-log");
 
     
+
+function runChip(cmd) {
+  const input = document.getElementById("directive-input");
+  if (input) input.value = cmd;
+  sendDirective();
+}
+
+function clearConsole() {
+  if (typeof consoleEl !== "undefined" && consoleEl) {
+    consoleEl.innerHTML = "";
+    logEvent("[SYS] Console cleared.");
+  }
+}
+
 async function sendDirective() {
   const input = document.getElementById("directive-input");
   const directive = (input && input.value || "").trim();
