@@ -378,7 +378,7 @@ function lockExec() {
   if (typeof consoleEl !== "undefined" && consoleEl) {
     consoleEl.innerHTML = "";
   }
-  logEvent("[SYS] Executive session locked. Tap UNLOCK to re-authenticate.");
+  logEvent("[SYS] Preview locked. Tap UNLOCK to resume preview.");
 }
 
 function unlockExec() {
@@ -467,7 +467,7 @@ function logEvent(msg) {
     async function triggerSync() {
       const status = document.getElementById("sys-status");
       if (status) {
-        status.innerText = "SYNCING...";
+        status.innerText = "DEMO";
         status.style.color = "#f59e0b";
       }
       logEvent("Initiating fomalhaut67 <-> orienwis edge handshake...");
